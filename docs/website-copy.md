@@ -15,8 +15,10 @@ Stripe change.
   [GEO execution plan](https://github.com/AristaLabs/smeme-cloud/blob/main/docs/business/geo-execution-plan.md)
   for discovery priorities and page requirements.
 - Keep `/docs/delete-account` on `app.smeme.ai`. It is an authenticated app
-  page, not a generated static page. `/docs/plans` is the hosted plans page in
-  this repository.
+  page, not a generated static page. When `PUBLIC_SITE_URL` is set, GET and HEAD
+  requests for public `/docs` pages redirect to the static site with trailing
+  slashes removed. The legacy `/docs/langgraph` URL redirects to `/docs`. The
+  `/docs/delete-account` path and its descendants stay on the app.
 - `aristalabs.ai` is maintained in its own repository.
 
 ## Change a page
