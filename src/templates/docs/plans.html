@@ -3,7 +3,7 @@
 {% block head %}
 {% set docs_canonical_path = "/docs/plans" %}
 {% set docs_og_title = "Plans & usage — Docs" %}
-{% set docs_meta_description = "SMEme Free and Pro plan limits for decision trees and MCP tool calls, plus how caps reset and what happens when you hit them." %}
+{% set docs_meta_description = "SMEme Free, Pro, and Enterprise limits for decision trees and MCP tool calls, plus how caps reset and what happens when you hit them." %}
 {% set docs_breadcrumb_items = [{"name": "Docs", "path": "/docs"}, {"name": "Plans & usage", "path": "/docs/plans"}] %}
 {% include "docs/_docs_seo.html" %}
 {% endblock %}
@@ -28,10 +28,11 @@
       <header class="mb-10">
         <h1 class="text-2xl font-semibold tracking-tight text-ui-ink">Plans &amp; usage</h1>
         <p class="mt-2 text-sm text-ui-ink-secondary leading-relaxed max-w-prose">
-          This page answers how SMEme Free and Pro quotas work: monthly caps on decision trees and MCP tool calls,
+          This page answers how SMEme Free, Pro, and Enterprise quotas work: monthly caps on decision trees and MCP tool calls,
           when limits reset, and what happens when you hit a cap.
           <strong class="font-medium text-ui-ink">Free</strong> resets on your account anniversary (signup date).
           <strong class="font-medium text-ui-ink">Pro</strong> resets on your Stripe billing date each month.
+          <strong class="font-medium text-ui-ink">Enterprise</strong> organization calls reset on the UTC calendar month.
         </p>
       </header>
 
@@ -45,7 +46,7 @@
                   <th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ui-ink-muted">Dimension</th>
                   <th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ui-ink-muted text-center">Free</th>
                   <th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ui-ink-muted text-center">Pro ($49/mo)</th>
-                  <th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ui-ink-muted text-center">Business (Coming Soon)</th>
+                  <th scope="col" class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ui-ink-muted text-center">Enterprise ($499/mo)</th>
                 </tr>
               </thead>
               <tbody class="bg-ui-surface divide-y divide-ui-line">
@@ -53,13 +54,19 @@
                   <th scope="row" class="px-4 py-3 font-medium text-ui-ink">Active decision trees</th>
                   <td class="px-4 py-3 text-center tabular-nums">3</td>
                   <td class="px-4 py-3 text-center tabular-nums">20</td>
-                  <td class="px-4 py-3 text-center tabular-nums">50</td>
+                  <td class="px-4 py-3 text-center tabular-nums">100 shared</td>
                 </tr>
                 <tr>
                   <th scope="row" class="px-4 py-3 font-medium text-ui-ink">MCP tool calls / mo</th>
                   <td class="px-4 py-3 text-center tabular-nums">150</td>
                   <td class="px-4 py-3 text-center tabular-nums">1,500</td>
-                  <td class="px-4 py-3 text-center tabular-nums">3,000 / mo</td>
+                  <td class="px-4 py-3 text-center tabular-nums">25,000 shared</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="px-4 py-3 font-medium text-ui-ink">Organizations</th>
+                  <td class="px-4 py-3 text-center">Personal workspace</td>
+                  <td class="px-4 py-3 text-center">Personal workspace</td>
+                  <td class="px-4 py-3 text-center">Unlimited, shared</td>
                 </tr>
                 <tr>
                   <th scope="row" class="px-4 py-3 font-medium text-ui-ink">MCP deploy</th>
@@ -90,10 +97,13 @@
           <h2 id="upgrade-heading" class="text-base font-semibold text-ui-ink mb-3">Upgrade &amp; manage billing</h2>
           <p class="text-sm text-ui-ink-secondary leading-relaxed">
             Free users can upgrade from the <a href="/decision-trees/dashboard" class="text-brand-600 hover:underline font-medium">dashboard</a> or
-            <a href="/auth/profile/dashboard" class="text-brand-600 hover:underline font-medium">profile</a> via Stripe Checkout ($49/mo Pro).
-            Pro subscribers manage payment method and cancellation in the Stripe Customer Portal from profile.
-            Portal cancellation keeps Pro through the end of the current paid period.
-            <strong class="font-medium text-ui-ink">Deleting your SMEme account</strong> is different: it cancels Pro immediately,
+            <a href="/auth/profile/dashboard" class="text-brand-600 hover:underline font-medium">profile</a> via Stripe Checkout.
+            Pro is $49/month for a personal workspace. Enterprise is $499/month for shared organization capacity, and it does not replace Pro.
+            Canceling one subscription leaves the other in place.
+            Subscribers manage payment method and cancellation in the Stripe Customer Portal from profile.
+            Portal cancellation keeps the canceled plan through the end of the current paid period.
+            <strong class="font-medium text-ui-ink">Deleting your SMEme account</strong> is refused while that account still sponsors an open organization.
+            When deletion proceeds, it cancels the subscriptions on that account immediately,
             forfeits any remaining prepaid time, and cannot be restored if you sign up again with the same email — see
             <a href="/docs/delete-account" class="text-brand-600 hover:text-brand-700 dark:text-brand-300 font-medium">Delete your account</a>.
           </p>
@@ -104,6 +114,7 @@
           <ul class="space-y-2 text-sm text-ui-ink-secondary leading-relaxed list-disc pl-5">
             <li><strong class="text-ui-ink">Decision trees</strong> — you cannot create a new decision tree, load the sample, or have the first empty MCP list seed it until you delete/archive one or upgrade.</li>
             <li><strong class="text-ui-ink">MCP</strong> — your agent receives a structured <code class="text-xs bg-ui-surface-muted px-1 rounded">quota_exceeded</code> error with remaining allowance and reset time.</li>
+            <li><strong class="text-ui-ink">Enterprise</strong> — a new organization-owned decision tree is refused at 100, and a new determination is refused at 25,000 shared calls. An inquiry that has already started may continue until its next review hold or its report, and then stops. Those calls draw the shared pool, not a member's personal allowance. The sponsor sees counts of trees and calls for each organization.</li>
           </ul>
           <p class="mt-3 text-sm text-ui-ink-muted">After downgrade or cancellation, Free limits apply immediately — there is no grace period within the month. If you had more decision trees than the Free tier allows, the extras become <strong class="text-ui-ink">dormant</strong>: they remain visible on your dashboard (grayed out) and can still be downloaded as JSON, but cannot be invoked through MCP until you either delete enough decision trees to get back under the limit or upgrade again.</p>
         </section>
