@@ -1,14 +1,14 @@
-{# Pricing — Free / Pro cards + Need more strip. Tier limits mirror billing tiers. #}
+{# Pricing — Free, Pro, and Enterprise. Tier limits mirror the public offer. #}
 {% from "components/macros.html" import btn %}
 <section id="pricing" aria-labelledby="pricing-heading" class="landing-section landing-section-band">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
         <div class="text-center space-y-3 max-w-2xl mx-auto">
           <p class="landing-pricing-eyebrow">Pricing</p>
           <h2 id="pricing-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ui-ink">
-            Free and Pro
+            Free, Pro, and Enterprise
           </h2>
           <p class="text-sm sm:text-base text-ui-ink-secondary leading-relaxed">
-            Hosted Free and Pro. You own the decision trees either way.
+            A personal workspace stays on Free or Pro. Enterprise adds shared capacity for organizations.
           </p>
         </div>
 
@@ -60,6 +60,31 @@
             </div>
           </div>
 
+          {# Enterprise #}
+          <div class="landing-pricing-card">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-ui-ink-muted">Enterprise</p>
+              <h3 class="text-xl font-semibold text-ui-ink">For shared organizations</h3>
+            </div>
+            <div class="pt-2">
+              <p class="text-3xl font-bold text-ui-ink">
+                $499
+                <span class="text-base font-medium text-ui-ink-muted">/ month</span>
+              </p>
+              <p class="text-xs text-ui-ink-muted pt-1">Billed monthly &middot; cancel anytime</p>
+            </div>
+            <ul class="landing-pricing-features text-sm text-ui-ink-secondary">
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Unlimited organizations and members</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>100 shared decision trees</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>25,000 shared MCP tool calls<sup class="landing-pricing-asterisk" aria-hidden="true">*</sup> / month</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Human review included</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Personal plan stays independent</span></li>
+            </ul>
+            <div class="pt-2 mt-auto">
+              {{ btn("Start Enterprise", variant="secondary", size="md", href="/auth/register", full_width=true, extra_class="plausible-event-name=Signup+Click") }}
+            </div>
+          </div>
+
         </div>
 
         <details class="landing-pricing-usage max-w-2xl mx-auto">
@@ -72,6 +97,8 @@
             &ldquo;how to&rdquo; follow-ups (reaching a different outcome) count as more.
             Listing decision trees and downloading worksheets do not count toward your MCP allowance.
             The per-user sample uses one decision-tree slot.
+            Enterprise calls on organization decision trees draw the shared monthly pool, which resets on the UTC calendar month.
+            Calls on a personal decision tree draw that person's own allowance.
           </p>
         </details>
 
