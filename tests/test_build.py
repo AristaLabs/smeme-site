@@ -54,6 +54,17 @@ class StaticBuildTests(unittest.TestCase):
         self.assertIn(".docs-public .lg\\:hidden { display: none; }", quick_start)
         self.assertIn("docs-public v4", quick_start)
 
+    def test_pricing_states_the_comparison(self):
+        html = build._output_path("/pricing").read_text(encoding="utf-8")
+        self.assertIn("Choose the workspace that fits your work.", html)
+        self.assertIn("Invited members participate at no additional cost.", html)
+        self.assertIn("Get Enterprise", html)
+        self.assertIn("Includes a free personal workspace.", html)
+        self.assertIn("Human review by invitation", html)
+        self.assertIn("Human review included", html)
+        self.assertNotIn("choose <strong", html)
+        self.assertNotIn("Open a decision tree you own", html)
+
     def test_pricing_does_not_paint_a_blurred_glow(self):
         html = build._output_path("/pricing").read_text(encoding="utf-8")
         self.assertNotIn("filter: blur(30px)", html)
