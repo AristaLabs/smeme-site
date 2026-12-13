@@ -5,11 +5,10 @@
         <div class="text-center space-y-3 max-w-2xl mx-auto">
           <p class="landing-pricing-eyebrow">Pricing</p>
           <h2 id="pricing-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ui-ink">
-            Free, Pro, and Enterprise
+            Choose the workspace that fits your work.
           </h2>
           <p class="text-sm sm:text-base text-ui-ink-secondary leading-relaxed">
-            A personal workspace stays on Free or Pro. Enterprise adds shared capacity for organizations.
-            Your existing trees stay where they are when you upgrade. You can move individual trees you own between Personal and organizations you administer.
+            Free and Pro are personal plans. Enterprise adds organization workspaces with a separate subscription.
           </p>
         </div>
 
@@ -18,7 +17,7 @@
           <div class="landing-pricing-card">
             <div class="space-y-1">
               <p class="text-xs font-semibold uppercase tracking-wider text-ui-ink-muted">Free</p>
-              <h3 class="text-xl font-semibold text-ui-ink">Try SMEme end-to-end</h3>
+              <h3 class="text-xl font-semibold text-ui-ink">Get started</h3>
             </div>
             <div class="pt-2">
               <p class="text-3xl font-bold text-ui-ink">
@@ -30,7 +29,8 @@
             <ul class="landing-pricing-features text-sm text-ui-ink-secondary">
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>3 decision trees</span></li>
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>150 MCP tool calls<sup class="landing-pricing-asterisk" aria-hidden="true">*</sup> / month</span></li>
-              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>MCP server access</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Organizations: join by invitation</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Human review by invitation</span></li>
             </ul>
             <div class="pt-2 mt-auto">
               {{ btn("Start free", variant="secondary", size="md", href="/auth/register", full_width=true, extra_class="plausible-event-name=Signup+Click") }}
@@ -41,7 +41,7 @@
           <div class="landing-pricing-card landing-pricing-card--featured">
             <div class="space-y-1">
               <p class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">Pro</p>
-              <h3 class="text-xl font-semibold text-ui-ink">For individual experts</h3>
+              <h3 class="text-xl font-semibold text-ui-ink">For individual professionals</h3>
             </div>
             <div class="pt-2">
               <p class="text-3xl font-bold text-ui-ink">
@@ -53,8 +53,8 @@
             <ul class="landing-pricing-features text-sm text-ui-ink-secondary">
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>20 decision trees</span></li>
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>1,500 MCP tool calls<sup class="landing-pricing-asterisk" aria-hidden="true">*</sup> / month</span></li>
-              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>MCP server access</span></li>
-              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Email support</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Organizations: join by invitation</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Human review by invitation</span></li>
             </ul>
             <div class="pt-2 mt-auto">
               {{ btn("Start with Pro", variant="gradient", size="md", href="/auth/register", full_width=true, extra_class="plausible-event-name=Signup+Click") }}
@@ -65,27 +65,32 @@
           <div class="landing-pricing-card">
             <div class="space-y-1">
               <p class="text-xs font-semibold uppercase tracking-wider text-ui-ink-muted">Enterprise</p>
-              <h3 class="text-xl font-semibold text-ui-ink">For shared organizations</h3>
+              <h3 class="text-xl font-semibold text-ui-ink">For organizations</h3>
             </div>
             <div class="pt-2">
               <p class="text-3xl font-bold text-ui-ink">
                 $499
                 <span class="text-base font-medium text-ui-ink-muted">/ month</span>
               </p>
-              <p class="text-xs text-ui-ink-muted pt-1">Billed monthly &middot; cancel anytime</p>
+              <p class="text-xs text-ui-ink-muted pt-1">Includes a free personal workspace.</p>
             </div>
             <ul class="landing-pricing-features text-sm text-ui-ink-secondary">
-              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Unlimited organizations and members</span></li>
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>100 shared decision trees</span></li>
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>25,000 shared MCP tool calls<sup class="landing-pricing-asterisk" aria-hidden="true">*</sup> / month</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Create unlimited organizations</span></li>
+              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Unlimited members</span></li>
               <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Human review included</span></li>
-              <li><span class="landing-pricing-check" aria-hidden="true">&#10003;</span><span>Personal plan stays independent</span></li>
             </ul>
             <div class="pt-2 mt-auto">
-              {{ btn("Start Enterprise", variant="secondary", size="md", href="/auth/register", full_width=true, extra_class="plausible-event-name=Signup+Click") }}
+              {{ btn("Get Enterprise", variant="secondary", size="md", href="/auth/register", full_width=true, extra_class="plausible-event-name=Signup+Click") }}
             </div>
           </div>
 
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-3 text-sm text-ui-ink-secondary leading-relaxed">
+          <p class="font-medium text-ui-ink">Invited members participate at no additional cost. Organization administrators determine what each member can do.</p>
+          <p>Your existing trees stay where they are when you upgrade. You can move individual trees you own between Personal and organizations you administer.</p>
         </div>
 
         <details class="landing-pricing-usage max-w-2xl mx-auto">
