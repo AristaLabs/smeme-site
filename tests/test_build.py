@@ -98,6 +98,17 @@ class StaticBuildTests(unittest.TestCase):
             self.assertEqual(set(urls), expected, filename)
             self.assertEqual(len(urls), len(expected), filename)
 
+    def test_every_public_page_loads_plausible(self):
+        loader = "https://plausible.io/js/pa-wNi2DeGpJbWxHERoDObFS.js"
+        init = "/static/js/plausible-init.js"
+        self.assertTrue((self.output / "static" / "js" / "plausible-init.js").is_file())
+        for route in build.LANDING | build.DOCS | build.LEGAL:
+            html = build._output_path(route).read_text(encoding="utf-8")
+            self.assertEqual(html.count(loader), 1, route)
+            self.assertEqual(html.count(init), 1, route)
+            self.assertIn(f'<script async src="{loader}"></script>', html, route)
+            self.assertIn(f'<script src="{init}"></script>', html, route)
+
     def test_every_public_page_has_one_site_canonical(self):
         for route in build.LANDING | build.DOCS | build.LEGAL:
             html = build._output_path(route).read_text(encoding="utf-8")
